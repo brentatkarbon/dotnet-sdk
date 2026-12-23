@@ -163,7 +163,8 @@ public sealed class ReflagClientTests
         await AssertDisposedAsync(() => client.InitializeAsync());
         await AssertDisposedAsync(() => client.FlushAsync());
         await AssertDisposedAsync(() => client.RefreshFlagsAsync());
-        AssertDisposed(() => client.GetFlagDefinitions());
+        var exception = Assert.Throws<ObjectDisposedException>(() => client.GetFlagDefinitions());
+        Assert.Equal(nameof(ReflagClient), exception.ObjectName);
         AssertDisposed(() => client.GetFlag("missing-flag", new ReflagContext()));
         AssertDisposed(() => client.GetFlagsForBootstrap(new ReflagContext()));
         AssertDisposed(() => client.BindClient(new ReflagContext()));
@@ -257,7 +258,7 @@ public sealed class ReflagClientTests
         Assert.Equal("on", bootstrapped.Flags["new-dashboard"].VariantKey);
         Assert.Equal(1, bootstrapped.FlagStateVersion);
         Assert.Equal("https://api.example.com/path/flags", transport.GetCalls.Single().Url.ToString());
-        Assert.Equal("dotnet-sdk/0.4.1", transport.GetCalls.Single().Headers["reflag-sdk-version"]); // x-release-please-version
+        Assert.Equal("dotnet-sdk/0.4.2", transport.GetCalls.Single().Headers["reflag-sdk-version"]); // x-release-please-version
         Assert.Contains(logger.Entries, entry => entry.Level == LogLevel.Information && entry.Message.Contains("Reflag initialized in"));
     }
 
