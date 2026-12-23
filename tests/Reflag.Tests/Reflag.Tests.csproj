@@ -18,7 +18,6 @@
 
   <ItemGroup>
     <None Include="Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="../../src/Reflag/Reflag.csproj" Link="Fixtures/Reflag.csproj" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
