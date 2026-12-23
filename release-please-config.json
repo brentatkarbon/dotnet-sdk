@@ -12,10 +12,6 @@
       "bump-minor-pre-major": true,
       "extra-files": [
         "src/Reflag/Reflag.csproj",
-        "src/Reflag.AzureBlob/Reflag.AzureBlob.csproj",
-        "src/Reflag.Gcs/Reflag.Gcs.csproj",
-        "src/Reflag.Redis/Reflag.Redis.csproj",
-        "src/Reflag.S3/Reflag.S3.csproj",
         "src/Reflag/Internal/Infrastructure.cs",
         "README.md",
         "tests/Reflag.Tests/ReflagClientTests.cs"

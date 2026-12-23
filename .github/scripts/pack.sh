@@ -14,7 +14,7 @@ pack_and_check() {
   dotnet pack "src/$project/$project.csproj" --configuration Release --no-build -o artifacts
 
   echo "Checking $package $version"
-  dotnet restore "$consumer/PackageConsumer.csproj" --packages "$cache" \
+  dotnet restore "$consumer/Restore/Restore.csproj" --packages "$cache" \
     --configfile "$consumer/NuGet.Config" \
     -p:PackageUnderTest="$package" -p:VersionUnderTest="$version"
 
@@ -27,7 +27,7 @@ pack_and_check() {
     elif $storage != ([$expected] - [""]) then
       error("\($framework): expected storage SDKs [\($expected)], got \($storage)")
     else "\($framework): OK" end
-  ' "$consumer/obj/project.assets.json"
+  ' "$consumer/Restore/obj/project.assets.json"
 }
 
 # Pack the core first so each provider can restore it from the local feed.
@@ -36,3 +36,10 @@ pack_and_check .AzureBlob Azure.Storage.Blobs
 pack_and_check .Gcs Google.Cloud.Storage.V1
 pack_and_check .Redis StackExchange.Redis
 pack_and_check .S3 AWSSDK.S3
+
+# A library can compile against one package asset while the app loads another.
+for framework in netstandard2.0 net8.0; do
+  echo "Running $framework consumer in a .NET 10 host"
+  NUGET_PACKAGES="$cache" dotnet run --project "$consumer/Host" --configuration Release \
+    -p:LibraryFramework="$framework" -p:VersionUnderTest="$version"
+done
