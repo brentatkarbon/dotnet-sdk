@@ -22,5 +22,6 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/Reflag/Reflag.csproj" />
+    <ProjectReference Include="../Reflag.NetStandardConsumer/Reflag.NetStandardConsumer.csproj" />
   </ItemGroup>
 </Project>
