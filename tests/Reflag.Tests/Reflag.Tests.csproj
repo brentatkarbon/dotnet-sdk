@@ -26,5 +26,6 @@
     <ProjectReference Include="../../src/Reflag.Gcs/Reflag.Gcs.csproj" />
     <ProjectReference Include="../../src/Reflag.Redis/Reflag.Redis.csproj" />
     <ProjectReference Include="../../src/Reflag.S3/Reflag.S3.csproj" />
+    <ProjectReference Include="../Reflag.NetStandardConsumer/Reflag.NetStandardConsumer.csproj" />
   </ItemGroup>
 </Project>
