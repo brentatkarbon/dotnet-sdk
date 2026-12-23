@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Ship XML docs without requiring a comment on every public member. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageId>Reflag.RuntimeSDK.AzureBlob</PackageId>
+    <Description>Azure Blob Storage fallback provider for the Reflag .NET SDK.</Description>
+    <Authors>Reflag</Authors>
+    <AssemblyName>Reflag.AzureBlob</AssemblyName>
+    <RootNamespace>Reflag</RootNamespace>
+    <Version>0.4.1</Version> <!-- x-release-please-version -->
+    <AssemblyVersion>0.4.1.0</AssemblyVersion> <!-- x-release-please-version -->
+    <FileVersion>0.4.1.0</FileVersion> <!-- x-release-please-version -->
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" Link="README.md" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" Link="LICENSE" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Shared helpers are compiled in, so this package uses only the public API of Reflag.RuntimeSDK. -->
+    <Compile Include="../Shared/*.cs" LinkBase="Internal" />
+    <InternalsVisibleTo Include="Reflag.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.22.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Reflag/Reflag.csproj" />
+  </ItemGroup>
+</Project>

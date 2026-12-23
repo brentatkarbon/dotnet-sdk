@@ -43,8 +43,11 @@ jobs:
       - name: Test
         run: dotnet test dotnet-sdk.sln --configuration Release --no-build --logger "console;verbosity=minimal"
 
-      - name: Pack Reflag.RuntimeSDK
-        run: dotnet pack src/Reflag/Reflag.csproj --configuration Release --no-build -o artifacts
+      - name: Pack Reflag.RuntimeSDK and the fallback provider packages
+        run: |
+          for project in src/*/*.csproj; do
+            dotnet pack "$project" --configuration Release --no-build -o artifacts
+          done
 
       - name: NuGet login (OIDC → temp API key)
         uses: NuGet/login@v1
